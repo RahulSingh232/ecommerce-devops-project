@@ -1,0 +1,9 @@
+services:
+  web:
+   build: .
+   image: ecommerce-app
+   container_name: ecommerce-compose-app
+   ports:
+     - "5000:5000"
+   restart: unless-stopped
+
