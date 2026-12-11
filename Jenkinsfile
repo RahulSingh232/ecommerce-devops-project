@@ -11,18 +11,20 @@ pipeline {
             }
         }
 
+        
         stage('Build') {
             steps {
                 echo 'Installing Python dependencies'
-                sh 'python3 -m venv venv'
-                sh 'venv/bin/python -m pip install -r requirements.txt'
+                bat 'python --version'
+                bat 'python -m venv venv'
+                bat 'venv\\Scripts\\python -m pip install -r requirements.txt'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running application tests'
-                sh 'venv/bin/python -m pytest -v'
+                bat 'venv\\Scripts\\python -m pytest -v'
             }
         }
     }
