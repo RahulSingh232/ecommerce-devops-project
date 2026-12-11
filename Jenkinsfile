@@ -13,14 +13,18 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Code downloaded successfully'
+                echo 'Installing Python dependencies'
+                sh 'python3 -m venv venv'
+                sh 'venv/bin/python -m pip install -r requirements.txt'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running application checks'
+                echo 'Running application tests'
+                sh 'venv/bin/python -m pytest -v'
             }
         }
     }
 }
+
