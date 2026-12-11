@@ -37,5 +37,15 @@ pipeline {
                 sh 'docker build -t ecommerce-app:latest .'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying E-commerce Application'
+
+                sh 'docker rm -f ecommerce-cd || true'
+                sh 'docker run -d --name ecommerce-cd -p 5000:5000 ecommerce-app:latest'
+            }
+        }
     }
 }
+
